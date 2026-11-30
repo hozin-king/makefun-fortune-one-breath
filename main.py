@@ -13,8 +13,14 @@ ENTRY = "Slow down: the life you are scrolling past is the one you are living."
 
 
 def valid_entry():
-    """True only if the entry satisfies the gate: 1-80 chars, not blank."""
-    return 1 <= len(ENTRY) <= 80 and ENTRY.strip() != ""
+    """True only if the entry satisfies the gate: 1-80 chars, not blank,
+    a single line (no newline) and a single sentence."""
+    return (
+        1 <= len(ENTRY) <= 80
+        and ENTRY.strip() != ""
+        and "\n" not in ENTRY
+        and ENTRY.count(".") == 1
+    )
 
 
 def self_test():
@@ -24,6 +30,7 @@ def self_test():
     assert valid_entry(), "ENTRY fails the 1-80 char gate"
     assert len(ENTRY) == 69, f"expected 69 chars, got {len(ENTRY)}"
     assert ENTRY.count(".") == 1, "entry must be a single sentence"
+    assert "\n" not in ENTRY, "entry must be a single line"
     with tempfile.TemporaryDirectory() as tmp:
         os.environ["MAKEFUN_OUTPUT_DIR"] = tmp
         main()
